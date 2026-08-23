@@ -1,13 +1,6 @@
 @import "tailwindcss";
 @import "../common/theme.css";
 
-/* Cross-document view transitions: cross-fade full-page navigations so the
-   blank gap while the next document's JS mounts is visually masked.
-   Progressive enhancement; unsupported browsers keep plain navigation. */
-@view-transition {
-  navigation: auto;
-}
-
 body {
   background-color: var(--bg);
 }
