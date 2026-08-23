@@ -27,6 +27,16 @@
     <meta name="theme-color" content="#FDFCF8" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#16181A" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href="/favicon.png" />
+    <!-- Prerender the blocklist page in the background (triggered on hover /
+       pointerdown) so navigating there feels instant. Ignored by browsers
+       without Speculation Rules support. -->
+    <script type="speculationrules">
+      {
+        "prerender": [
+          { "urls": ["./blocklist.html"], "eagerness": "moderate" }
+        ]
+      }
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
