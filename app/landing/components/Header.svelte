@@ -4,7 +4,7 @@
   import * as m from "../../common/i18n/generated/messages.js";
   import iconUrl from "../../extension/icons/icon128.png";
 
-  const { center, showSitesLink = true }: { center?: Snippet; showSitesLink?: boolean } = $props();
+  const { navLeading, showSitesLink = true }: { navLeading?: Snippet; showSitesLink?: boolean } = $props();
 
   const GITHUB_URL = import.meta.env.VITE_GITHUB_URL ?? "https://github.com/Daawnz/Enno";
 
@@ -38,13 +38,10 @@
     <span class="text-lg font-semibold tracking-tight">Enno</span>
   </div>
 
-  {#if center}
-    <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-      {@render center()}
-    </div>
-  {/if}
-
   <nav class="flex items-center gap-2 font-sans text-xs font-medium">
+    {#if navLeading}
+      {@render navLeading()}
+    {/if}
     {#if showSitesLink}
       <a
         href="./blocklist.html"

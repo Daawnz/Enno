@@ -44,12 +44,12 @@
   <div
     class="relative mx-auto flex min-h-screen max-w-7xl flex-col justify-between p-6 font-serif text-ink sm:p-12 selection:bg-sage/20"
   >
-    <div class="enter-fall">
+    <div class="enter-rise">
       <Header />
     </div>
 
     <main class="z-10 mx-auto my-6 flex w-full flex-1 flex-col items-center justify-center text-center">
-      <div class="mb-6 inline-flex items-center gap-2 enter-fall">
+      <div class="mb-6 inline-flex items-center gap-2 enter-rise">
         <Target class="h-3.5 w-3.5 text-ink-subtle" />
         <span class="font-sans text-11 font-semibold uppercase tracking-0_2em text-ink-subtle">
           {m.landing_badge()}
