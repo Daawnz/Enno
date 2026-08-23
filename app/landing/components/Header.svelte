@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Snippet } from "svelte";
+  import { Star } from "@lucide/svelte";
   import * as m from "../../common/i18n/generated/messages.js";
   import iconUrl from "../../extension/icons/icon128.png";
 
@@ -39,8 +40,8 @@
   // localStorage and seeded into state synchronously, so repeat visits paint
   // the count on first render with no network wait and no layout shift;
   // every visit still revalidates in the background. The count lives in a
-  // fixed-width (w-7) slot sized for the widest possible compact form
-  // ("1.2k"), hidden via opacity until it resolves, so neither the async
+  // fixed-width (w-9) slot sized for the star icon plus the widest compact
+  // form ("1.2k"), hidden via opacity until it resolves, so neither the async
   // insert nor a growing value can shift layout (CLS).
   let stars = $state<string | null>(readCachedStars());
 
@@ -85,7 +86,7 @@
     {#if showSitesLink}
       <a
         href="./blocklist.html"
-        class="rounded-full border border-transparent px-3 py-1.5 text-ink-subtle transition-colors hover:bg-surface-tint hover:text-ink"
+        class="rounded-full border border-ink/10 bg-card px-3 py-1.5 text-ink-subtle transition-colors hover:border-ink/20 hover:text-ink"
       >
         {m.landing_blocked_sites()}
       </a>
@@ -95,7 +96,7 @@
       target="_blank"
       rel="noopener"
       aria-label={githubLabel}
-      class="group inline-flex items-center gap-1.5 rounded-full border border-transparent py-1.5 pr-2 pl-3 text-ink-subtle transition-colors hover:bg-surface-tint hover:text-ink"
+      class="group inline-flex items-center gap-1.5 rounded-full border border-ink/10 bg-card px-3 py-1.5 text-ink-subtle transition-colors hover:border-ink/20 hover:text-ink"
     >
       <svg viewBox="0 0 24 24" class="h-3.5 w-3.5 shrink-0 fill-current" aria-hidden="true">
         <path
@@ -103,10 +104,11 @@
         />
       </svg>
       <span
-        class="inline-flex h-4 w-7 items-center justify-center rounded-full bg-sheet text-11 leading-none font-semibold tabular-nums opacity-0 transition-opacity duration-300 group-hover:text-ink"
+        class="inline-flex h-4 w-9 items-center justify-center gap-0.5 rounded-full bg-sheet text-11 leading-none font-semibold tabular-nums opacity-0 transition-opacity duration-300 group-hover:text-ink"
         class:opacity-100={stars !== null}
         aria-hidden={stars === null}
       >
+        <Star class="h-2.5 w-2.5 shrink-0" />
         {stars ?? ""}
       </span>
     </a>

@@ -90,7 +90,7 @@
      document, so soft navigation between the two routes never unmounts or
      repaints it. Only the page body swaps out below. -->
 <div
-  class="relative flex min-h-screen flex-col bg-surface p-6 font-serif text-ink selection:bg-sage/20 sm:p-12"
+  class="relative mx-auto flex min-h-screen w-full max-w-7xl flex-col bg-surface p-6 font-serif text-ink selection:bg-sage/20 sm:p-12"
 >
   <Header showSitesLink={route === "landing"}>
     {#snippet navLeading()}
