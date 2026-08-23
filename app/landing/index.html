@@ -37,6 +37,11 @@
         ]
       }
     </script>
+    <!-- Fallback for browsers without Speculation Rules (e.g. Firefox):
+       prefetch the next document so its HTML is cache-warm on click.
+       vite-ignore keeps Vite from rebasing this onto the hashed asset copy,
+       which would warm a different URL than the one navigation uses. -->
+    <link rel="prefetch" href="./blocklist.html" vite-ignore />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
