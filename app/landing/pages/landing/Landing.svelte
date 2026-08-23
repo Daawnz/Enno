@@ -75,7 +75,7 @@
             href={FIREFOX_URL}
             target="_blank"
             rel="noopener"
-            class="inline-flex items-center gap-2.5 rounded-full bg-cta px-7 py-3.5 font-serif text-sm font-medium text-cta-fg shadow-sm transition-transform sm:text-base hover:bg-cta-hover active:scale-95"
+            class="inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-cta px-7 py-3.5 font-serif text-sm font-medium text-cta-fg shadow-sm transition-transform sm:text-base hover:bg-cta-hover active:scale-95"
           >
             <Puzzle class="h-4 w-4" />
             <span>{m.landing_add_firefox()}</span>
@@ -86,7 +86,7 @@
             href={STORE_URL}
             target="_blank"
             rel="noopener"
-            class="inline-flex items-center gap-2.5 rounded-full bg-cta px-7 py-3.5 font-serif text-sm font-medium text-cta-fg shadow-sm transition-transform sm:text-base hover:bg-cta-hover active:scale-95"
+            class="inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-cta px-7 py-3.5 font-serif text-sm font-medium text-cta-fg shadow-sm transition-transform sm:text-base hover:bg-cta-hover active:scale-95"
           >
             <Puzzle class="h-4 w-4" />
             <span>{m.landing_add_chrome()}</span>

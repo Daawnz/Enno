@@ -4,7 +4,7 @@
   import * as m from "../../common/i18n/generated/messages.js";
   import iconUrl from "../../extension/icons/icon128.png";
 
-  const { center }: { center?: Snippet } = $props();
+  const { center, showSitesLink = true }: { center?: Snippet; showSitesLink?: boolean } = $props();
 
   const GITHUB_URL = import.meta.env.VITE_GITHUB_URL ?? "https://github.com/Daawnz/Enno";
 
@@ -45,12 +45,14 @@
   {/if}
 
   <nav class="flex items-center gap-2 font-sans text-xs font-medium">
-    <a
-      href="./blocklist.html"
-      class="rounded-full px-3 py-1.5 text-ink-subtle transition-colors hover:bg-surface-tint hover:text-ink"
-    >
-      {m.landing_blocked_sites()}
-    </a>
+    {#if showSitesLink}
+      <a
+        href="./blocklist.html"
+        class="rounded-full px-3 py-1.5 text-ink-subtle transition-colors hover:bg-surface-tint hover:text-ink"
+      >
+        {m.landing_blocked_sites()}
+      </a>
+    {/if}
     <a
       href={GITHUB_URL}
       target="_blank"

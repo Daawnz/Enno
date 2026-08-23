@@ -36,11 +36,11 @@
 >
   <div class="mx-auto max-w-6xl">
     <div class="enter-fall">
-      <Header>
+      <Header showSitesLink={false}>
         {#snippet center()}
           <a
             href="./"
-            class="inline-flex cursor-pointer items-center gap-2 font-sans text-xs uppercase tracking-widest text-ink-subtle transition-colors hover:text-ink"
+            class="inline-flex cursor-pointer items-center gap-2 rounded-full border border-ink/10 bg-card px-3.5 py-1.5 font-sans text-xs uppercase tracking-widest text-ink-subtle transition-colors hover:border-ink/20 hover:text-ink"
           >
             <ArrowLeft class="h-3.5 w-3.5" />
             <span>{m.blocklist_back()}</span>
