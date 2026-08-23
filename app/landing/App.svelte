@@ -1,8 +1,8 @@
 <script lang="ts">
+  import type { Component } from "svelte";
   import { ArrowLeft } from "@lucide/svelte";
   import * as m from "../common/i18n/generated/messages.js";
   import Header from "./components/Header.svelte";
-  import BlocklistPage from "./pages/blocklist/BlocklistPage.svelte";
   import Landing from "./pages/landing/Landing.svelte";
 
   type Route = "landing" | "blocklist";
@@ -16,6 +16,31 @@
   // while soft navigation swaps routes in place.
   let route = $state<Route>(routeFromPathname(window.location.pathname));
 
+  // The blocklist body is a separate lazy chunk: its bytes are only fetched
+  // when the route is displayed (direct deep link or soft navigation), or
+  // warmed early via onPointerOver on links leading here. The promise is
+  // cached so repeat visits resolve instantly.
+  let blocklistChunk: Promise<Component> | null = null;
+
+  function loadBlocklist(): Promise<Component> {
+    blocklistChunk ??= import("./pages/blocklist/BlocklistPage.svelte").then(
+      module => module.default,
+    );
+    return blocklistChunk;
+  }
+
+  function linkRoute(anchor: HTMLAnchorElement): Route | null {
+    if ((anchor.target && anchor.target !== "_self") || anchor.hasAttribute("download"))
+      return null;
+    const href = anchor.getAttribute("href");
+    if (href === null)
+      return null;
+    const url = new URL(href, window.location.href);
+    if (url.origin !== window.location.origin)
+      return null;
+    return routeFromPathname(url.pathname);
+  }
+
   function onClick(event: MouseEvent) {
     if (
       event.defaultPrevented
@@ -28,21 +53,17 @@
       return;
     }
     const anchor = (event.target as Element | null)?.closest<HTMLAnchorElement>("a");
-    if (!anchor || (anchor.target && anchor.target !== "_self") || anchor.hasAttribute("download"))
+    if (!anchor)
       return;
-    const href = anchor.getAttribute("href");
-    if (href === null)
+    const next = linkRoute(anchor);
+    if (next === null)
       return;
-    const url = new URL(href, window.location.href);
-    if (url.origin !== window.location.origin)
-      return;
-    const next = routeFromPathname(url.pathname);
     const currentPathRoute = routeFromPathname(window.location.pathname);
-    if (next === currentPathRoute && url.pathname === window.location.pathname)
+    if (next === currentPathRoute && new URL(anchor.href, window.location.href).pathname === window.location.pathname)
       return;
     event.preventDefault();
     if (next !== route) {
-      history.pushState({}, "", url);
+      history.pushState({}, "", anchor.href);
       route = next;
       window.scrollTo({ top: 0 });
     }
@@ -51,9 +72,19 @@
   function onPopState() {
     route = routeFromPathname(window.location.pathname);
   }
+
+  // Warm the blocklist chunk while the user is hovering a link that leads
+  // to it; by click time it is usually already resident, so the swap is
+  // synchronous in practice. Works in every browser - no Speculation Rules
+  // required.
+  function onPointerOver(event: PointerEvent) {
+    const anchor = (event.target as Element | null)?.closest<HTMLAnchorElement>("a");
+    if (anchor && linkRoute(anchor) === "blocklist")
+      loadBlocklist();
+  }
 </script>
 
-<svelte:window onclick={onClick} onpopstate={onPopState} />
+<svelte:window onclick={onClick} onpointerover={onPointerOver} onpopstate={onPopState} />
 
 <!-- Persistent shell: the Header lives here for the lifetime of the
      document, so soft navigation between the two routes never unmounts or
@@ -78,6 +109,8 @@
   {#if route === "landing"}
     <Landing />
   {:else}
-    <BlocklistPage />
+    {#await loadBlocklist() then BlocklistPage}
+      <BlocklistPage />
+    {/await}
   {/if}
 </div>
