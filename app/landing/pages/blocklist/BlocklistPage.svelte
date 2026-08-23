@@ -4,6 +4,7 @@
   import * as m from "../../../common/i18n/generated/messages.js";
   import { getLocale } from "../../../common/i18n/generated/runtime.js";
   import { categoriesForLocale } from "../../../extension/src/core/blocklist";
+  import Header from "../../components/Header.svelte";
 
   const locale = getLocale();
   const categories = categoriesForLocale(locale);
@@ -34,13 +35,19 @@
   class="min-h-screen bg-surface p-6 font-serif text-ink sm:p-12 selection:bg-sage/20"
 >
   <div class="mx-auto max-w-6xl">
-    <a
-      href="./"
-      class="mb-12 inline-flex cursor-pointer items-center gap-2 font-sans text-xs uppercase tracking-widest text-ink-subtle transition-colors hover:text-ink enter-fall"
-    >
-      <ArrowLeft class="h-3.5 w-3.5" />
-      <span>{m.blocklist_back()}</span>
-    </a>
+    <div class="enter-fall">
+      <Header>
+        {#snippet center()}
+          <a
+            href="./"
+            class="inline-flex cursor-pointer items-center gap-2 font-sans text-xs uppercase tracking-widest text-ink-subtle transition-colors hover:text-ink"
+          >
+            <ArrowLeft class="h-3.5 w-3.5" />
+            <span>{m.blocklist_back()}</span>
+          </a>
+        {/snippet}
+      </Header>
+    </div>
 
     <div class="mx-auto mb-12 max-w-3xl text-center enter-fall">
       <h1 class="mb-4 text-4xl font-bold tracking-tight text-ink sm:text-5xl">
