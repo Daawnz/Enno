@@ -50,6 +50,7 @@
   "landing_view_all_sites": "Vedi tutti i {count} siti",
   "landing_blocked_sites": "Siti bloccati",
   "landing_github_label": "Vedi Enno su GitHub",
+  "landing_github_stars_label": "Vedi Enno su GitHub - {stars} stelle",
   "landing_copyright": "© 2026 Enno",
   "landing_icon_alt": "Enno",
 
