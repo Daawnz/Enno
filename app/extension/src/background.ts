@@ -1,5 +1,4 @@
 import type { MessageSender } from "./browser";
-import type { SessionEvent } from "./core/types";
 import type { MessageRequest, MessageResponse } from "./protocol";
 import { browser } from "./browser";
 import { runReconcile, runTransition } from "./chrome/controller";
@@ -72,7 +71,7 @@ browser.webNavigation.onErrorOccurred.addListener((details) => {
   }
   if (passCoversUrl(details.tabId, details.url))
     return;
-  void showBlockedPage(details.tabId);
+  return showBlockedPage(details.tabId);
 });
 
 async function showBlockedPage(tabId: number): Promise<void> {
@@ -96,18 +95,22 @@ browser.webNavigation.onBeforeNavigate.addListener((details) => {
 registerPassCleanup();
 
 browser.runtime.onInstalled.addListener(() => {
-  void runReconcile();
+  return runReconcile();
 });
 
 browser.runtime.onStartup.addListener(() => {
-  void runReconcile();
+  return runReconcile();
 });
 
 browser.alarms.onAlarm.addListener((alarm) => {
-  const event: SessionEvent | null
-    = alarm.name === FOCUS_ALARM ? { type: "FOCUS_END" } : null;
-  if (event)
-    void runTransition(event);
+  // Return the transition promise so the MV3 service worker stays alive until
+  // the ruleset teardown and session erase complete. Discarding it (void) lets
+  // Chromium terminate the worker mid-transition, cutting the run short and
+  // leaving the blocklist enabled behind an erased idle session - the exact
+  // state that strands a blocked page on the "session over" screen forever.
+  if (alarm.name === FOCUS_ALARM)
+    return runTransition({ type: "FOCUS_END" });
+  return undefined;
 });
 
 function onMessage(

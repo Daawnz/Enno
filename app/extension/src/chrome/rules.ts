@@ -21,3 +21,12 @@ export async function setRulesetEnabled(enabled: boolean): Promise<void> {
       };
   await browser.declarativeNetRequest.updateEnabledRulesets(change);
 }
+
+// Whether any blocklist ruleset is currently enabled. Used to decide if an
+// idle session needs to force the blocklist off; a read is cheaper than an
+// unconditional DNR update that polls (blocked page, popup, dashboard) would
+// otherwise issue every cycle.
+export async function isRulesetEnabled(): Promise<boolean> {
+  const enabled = await browser.declarativeNetRequest.getEnabledRulesets();
+  return ALL_RULESET_IDS.some(id => enabled.includes(id));
+}

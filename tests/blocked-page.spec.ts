@@ -225,6 +225,37 @@ test("blocked tab open when the session ends lands on the target once; no bounce
   expect(hits).toBe(1);
 });
 
+test("blocked tab recovers when an idle session is left with the ruleset enabled", async ({ extContext }) => {
+  await expect.poll(() => getEnabledRulesets(extContext)).not.toContain(BLOCKLIST_RULESET);
+  await send(extContext, "start");
+  await expect.poll(() => getEnabledRulesets(extContext)).toContain(BLOCKLIST_RULESET);
+
+  // Simulate a torn-down transition (service worker terminated mid-erase, or
+  // a crash): the stored session is idle but the blocklist rule stays enabled.
+  // This is the state that previously stranded the blocked page on the
+  // "session over" screen forever, because the idle poll served "idle" without
+  // forcing the stale ruleset off, so the auto-redirect re-entered the block.
+  const harness = extContext.pages()[0];
+  await harness.evaluate(async () => {
+    await chrome.storage.local.clear();
+  });
+
+  const page = await extContext.newPage();
+  let hits = 0;
+  await extContext.route("https://www.reddit.com/**", (route) => {
+    hits += 1;
+    return route.fulfill({ body: "<html><body>site loaded</body></html>", contentType: "text/html" });
+  });
+  await page.goto("https://www.reddit.com/").catch(() => {});
+
+  // The idle-session poll must converge: force the stale ruleset off and
+  // redirect to the target once instead of bouncing in place forever.
+  await expect(page).toHaveURL(/https:\/\/www\.reddit\.com\/.*/);
+  await expect(page.locator("body")).toHaveText("site loaded");
+  await expect.poll(() => getEnabledRulesets(extContext)).not.toContain(BLOCKLIST_RULESET);
+  expect(hits).toBe(1);
+});
+
 test("blocked tab self-heals when the session-end alarm is missed", async ({ extContext }) => {
   await send(extContext, "start");
   await expect.poll(() => getEnabledRulesets(extContext)).toContain(BLOCKLIST_RULESET);

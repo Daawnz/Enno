@@ -1,6 +1,7 @@
 import type { SessionEvent, SessionState } from "../core/types";
 import { reduceSession } from "../core/stateMachine";
 import { applyEffects } from "./effects";
+import { isRulesetEnabled } from "./rules";
 import { loadSession, removeSession, saveSession } from "./storage";
 
 export async function getCurrentState(now = Date.now()): Promise<SessionState> {
@@ -12,6 +13,15 @@ export async function getCurrentState(now = Date.now()): Promise<SessionState> {
   // session, so any consumer reacting to the returned "idle" state is safe to
   // navigate; concurrent reads race to the same idle result.
   if (session.phase === "focus" && session.endTime > 0 && session.endTime <= now) {
+    return runReconcile(now);
+  }
+  // Converge an idle session that still has the blocklist enabled. A poll that
+  // serves a stale "session over" state while reddit stays blocked would leave
+  // the blocked page stuck redirecting forever (the auto-redirect re-enters
+  // the still-active block). This can happen when a transition is cut short by
+  // service-worker termination or a browser crash. The read-time guard avoids
+  // issuing a DNR update on every 250ms poll when nothing is wrong.
+  if (session.phase === "idle" && await isRulesetEnabled()) {
     return runReconcile(now);
   }
   return session;
