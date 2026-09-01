@@ -1,6 +1,6 @@
 {
   "name": "Enno",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Enno - a zero-config deep focus and site blocker extension for Chrome and Firefox.",
   "license": "MIT",
