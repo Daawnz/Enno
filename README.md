@@ -33,9 +33,9 @@ The steps below reproduce the exact add-on submitted to AMO.
 ### Prerequisites
 
 - A recent desktop OS: Linux, macOS, or Windows.
-- Node.js 22.12 or newer (Vite 8 requirement; 20.19+ also works).
+- Node.js 26.15.1 (pinned; see `engines.node` in `package.json`).
   Install from https://nodejs.org or via your package manager (nvm, apt, brew, winget, ...).
-- bun 1.x, used to install dependencies and pin versions.
+- bun 1.5.0, used to install dependencies and pin versions.
   Install from https://bun.sh (`curl -fsSL https://bun.sh/install | bash`).
 - Git. Install from https://git-scm.com.
 
@@ -62,7 +62,7 @@ The committed lockfile `bun.lock` pins every dependency, so installs are reprodu
 ### Build
 
 ```bash
-npm run build
+bun run build
 ```
 
 This runs the full pipeline:
@@ -78,10 +78,10 @@ The Paraglide output under `app/common/i18n/generated/` is committed for editor 
 ### Validate
 
 ```bash
-npm run typecheck
-npm run lint
-npm run test:unit
-npm run test:e2e
+bun run typecheck
+bun run lint
+bun run test:unit
+bun run test:e2e
 ```
 
 ### Package the Firefox add-on
@@ -94,18 +94,18 @@ That zip is the add-on file uploaded to AMO, and the unbuilt source (without `no
 
 ## Development
 
-Dependencies are installed with bun (`bun install`); scripts are launched with npm.
+Dependencies and scripts are run with bun.
 
 ```bash
 bun install          # install dependencies
-npm run build        # build extension + landing, regenerate rules.json/manifest.json
-npm run typecheck    # svelte-check + tsc
-npm run lint         # eslint
-npm run test:unit    # vitest on the pure core
-npm run test:e2e     # build + Playwright suite
-npm run scan:lhci    # Lighthouse gates on the landing site
-npm test             # full pipeline
+bun run build        # build extension + landing, regenerate rules.json/manifest.json
+bun run typecheck    # svelte-check + tsc
+bun run lint         # eslint
+bun run test:unit    # vitest on the pure core
+bun run test:e2e     # build + Playwright suite
+bun run scan:lhci    # Lighthouse gates on the landing site
+bun run test         # full pipeline
 ```
 
 Load the unpacked extension from `dist/extension/` (Chrome: `chrome://extensions` -> Load unpacked) or `dist/extension-firefox/` (Firefox: `about:debugging` -> This Firefox -> Load Temporary Add-on).
-The bundle is gitignored; run `npm run build` before loading or running E2E tests.
+The bundle is gitignored; run `bun run build` before loading or running E2E tests.

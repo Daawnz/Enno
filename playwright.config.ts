@@ -10,7 +10,7 @@ export default defineConfig({
   fullyParallel: true,
   retries: ci ? 1 : 0,
   reporter: [["list"]],
-  // The landing page server is managed by start-server-and-test in the npm
+  // The landing page server is managed by start-server-and-test in the bun run
   // script.  Keeping the lifecycle out of Playwright prevents orphaned
   // servers from poisoning subsequent runs when a test run crashes.
   use: {
