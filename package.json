@@ -33,31 +33,34 @@
   },
   "dependencies": {
     "@inlang/paraglide-js": "^2.23.2",
-    "@lucide/svelte": "^1.28.0",
+    "@lucide/svelte": "^1.98.0",
     "cross-env": "^10.1.0"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "^9.2.0",
-    "@axe-core/playwright": "^4.12.1",
-    "@playwright/test": "^1.62.1",
-    "@sveltejs/vite-plugin-svelte": "^7.2.0",
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/chrome": "^0.2.5",
-    "@types/node": "^26.1.2",
-    "esbuild": "^0.28.1",
-    "eslint": "^10.8.0",
-    "eslint-plugin-svelte": "^3.22.0",
-    "start-server-and-test": "^3.0.12",
-    "svelte": "^5.56.8",
-    "svelte-check": "^4.7.4",
-    "tailwindcss": "^4.3.3",
+    "@antfu/eslint-config": "^9.5.1",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/chrome": "^0.2.9",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-svelte": "^3.25.0",
+    "start-server-and-test": "^3.0.14",
+    "svelte": "^5.64.0",
+    "svelte-check": "^4.8.2",
+    "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "unlighthouse": "^0.18.0",
+    "unlighthouse": "^0.20.0",
     "vite": "8.2.6",
-    "vitest": "^4.1.10"
+    "vitest": "^4.1.12"
   },
   "overrides": {
     "cross-spawn": "7.1.1",
+    "esbuild": "0.28.2",
+    "glob": "15.0.14",
+    "katex": "0.18.2",
     "shell-quote": "1.11.0"
   }
 }

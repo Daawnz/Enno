@@ -21,6 +21,7 @@ export default antfu({
     "docs/**",
     "project.inlang/.meta.json",
     "project.inlang/README.md",
+    "project.inlang/.lix/**",
     "project.inlang/cache/**",
   ],
 }, {
